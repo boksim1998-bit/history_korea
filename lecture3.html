@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>광복 이후 대한민국 오디오 강의 (12/12)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--z:1}
+html,body{height:100%;background:#0b1220;color:#fff;font-family:'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#wrap{display:flex;flex-direction:column;height:100%}
+#vp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#box{position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:radial-gradient(1200px 700px at 85% -10%,#2b3f7a 0,#14213d 55%,#0d1527 100%);overflow:hidden}
+.tag{position:absolute;left:56px;top:30px;background:#ffc93c;color:#2a2340;font-weight:800;font-size:26px;padding:6px 18px;border-radius:999px}
+.dots{position:absolute;right:56px;top:48px;display:flex;gap:8px}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dots i.on{background:#ffc93c}.dots i.done{background:#7fd6b7}
+h1{position:absolute;left:56px;top:84px;right:56px;font-size:50px;line-height:1.15;font-weight:900;letter-spacing:-1px}
+.sub{position:absolute;left:58px;top:146px;font-size:24px;color:#aeb9dd}
+#items{position:absolute;left:56px;right:56px;top:192px;bottom:calc(10px + 112px*var(--z));overflow:hidden;display:flex;flex-direction:column;gap:9px;justify-content:flex-start}
+.it{background:rgba(255,255,255,.09);border-left:8px solid #5b8cff;border-radius:14px;padding:9px 20px;font-size:calc(31px*var(--z));line-height:1.3;font-weight:700;opacity:.62}
+.it.cur{opacity:1;background:rgba(255,255,255,.17);border-left-color:#ffc93c}
+.it.mn{border-left-color:#ef4d8a;color:#ffd0e2}.it.mn.cur{background:rgba(239,77,138,.28)}
+.it.q{border-left-color:#7fd6b7;font-size:calc(42px*var(--z))}.it.a{border-left-color:#ffc93c;font-size:calc(46px*var(--z));color:#ffe28a;background:rgba(255,201,60,.16);opacity:1}
+.it.long{font-size:calc(27px*var(--z))}
+#sub{position:absolute;left:0;right:0;bottom:0;height:calc(112px*var(--z));background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px;font-size:calc(32px*var(--z));line-height:1.38;font-weight:700;word-break:keep-all}
+#sub.off{display:none}
+.big #items{top:290px}
+#bar{background:#111a2e;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+#bar button,#bar select{height:46px;min-width:46px;border-radius:12px;border:0;background:#26355c;color:#fff;font:700 16px system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:0 14px;touch-action:manipulation}
+#bar button.main{background:#ef4d8a;min-width:84px;font-size:20px}
+#bar button.on{background:#ffc93c;color:#2a2340}
+#bar select{max-width:42vw}
+#prog{width:100%;height:6px;background:#26355c;border-radius:3px;overflow:hidden}#prog b{display:block;height:100%;background:#ffc93c;width:0}
+#hint{width:100%;text-align:center;font-size:13px;color:#8e9bc4}
+#start{position:absolute;inset:0;background:rgba(8,12,24,.72);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;z-index:5}
+#start button{font:900 44px 'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#ef4d8a;color:#fff;border:0;border-radius:28px;padding:22px 50px}
+#start p{font-size:26px;color:#cdd6f5}
+.still #bar,.still #start{display:none}
+body.fs #bar{position:fixed;left:0;right:0;bottom:0;z-index:9;transform:translateY(110%);transition:transform .2s;background:rgba(17,26,46,.96)}
+body.fs.showbar #bar{transform:none}
+body.fs #vp{height:100%}
+body.zz #items{justify-content:flex-end}
+#items.dn{gap:6px}#items.dn .it{font-size:calc(25px*var(--z));padding:5px 18px;line-height:1.25}#items.dn2{gap:5px}#items.dn2 .it{font-size:calc(22px*var(--z));padding:4px 16px;line-height:1.2}
+#bar .lbl{font-size:13px;color:#8e9bc4}
+</style></head><body>
+<div id="wrap"><div id="vp"><div id="box"><div id="stage">
+ <div class="tag" id="tag"></div><div class="dots" id="dots"></div>
+ <h1 id="h"></h1><div class="sub" id="s"></div>
+ <div id="items"></div><div id="sub"></div>
+ <div id="start"><button id="go">▶ 강의 시작</button><p id="vm">소리가 나요 · 자막도 같이 나와요</p></div>
+</div></div></div>
+<div id="bar">
+ <div id="prog"><b></b></div>
+ <button id="pv">⏮</button><button id="pp" class="main">▶</button><button id="nx">⏭</button><button id="rp">↻ 이 단원 다시</button>
+ <select id="sp"><option value="0.8">느리게 0.8×</option><option value="0.95" selected>보통 0.95×</option><option value="1.15">빠르게 1.15×</option></select>
+ <select id="vo"></select><button id="pvw">🎧 미리듣기</button><select id="pt"><option value="0.95">목소리 낮게</option><option value="1.08" selected>목소리 보통</option><option value="1.3">목소리 높게</option></select>
+ <button id="snd" class="on">🔊 소리</button><button id="cc" class="on">자막</button><button id="zm">글씨 100%</button><button id="fsb">⛶ 전체화면</button>
+ <select id="sc"></select>
+</div></div>
+<script>
+const SCENES=[
+{tag:'12월 12일 · 근현대사',h:'광복 이후 대한민국 오디오 강의',sub:'12/12 필기 + 숙제 워크지 마지막 장 (10~11차시)',steps:[
+ {say:'안녕하세요! 오늘도 눈을 감고 귀로 듣는 복습이에요.'},
+ {say:'12월 12일 필기와 숙제 워크지 마지막 장, 광복 이후 대한민국의 발전을 공부해요.',items:['12/12 필기 + 워크지 「근현대사 10~11차시」']},
+ {say:'워크지에는 열두 개의 사건이 있어요. 크게 세 덩어리로 나눠서 들을 거예요.',items:['① 이승만 정부 · 1945~1960','② 박정희 정부 · 1961~1979','③ 전두환과 민주화 · 1980~1987']},
+ {say:'마지막에는 퀴즈 시간이 있어요. 소리 내서 대답해 보세요. 시작해요!',items:['④ 마지막은 퀴즈!']},
+]},
+{tag:'① 이승만 정부',h:'해방부터 정부 수립까지',sub:'1945 ~ 1950',steps:[
+ {say:'첫 번째 사건은 1945년 8월 15일, 해방이에요.',items:['1945 · 8·15 해방']},
+ {say:'해방 후 모스크바에서 3국 외상 회의가 열렸어요. 그리고 38선을 경계로 소련군과 미국군이 들어왔어요.',items:['모스크바 3국 외상 회의','소련 · 미국이 38선에 주둔']},
+ {say:'문제가 풀리지 않자 결국 이 문제를 UN으로 넘겼어요.',items:['한반도 문제 → UN으로 넘김']},
+ {say:'1948년 5월 10일, 남한에서만 총선거를 했어요. 이어서 제헌 헌법이 만들어지고, 국회에서 뽑는 간선제로 이승만이 대통령이 됐어요.',items:['1948 · 5·10 남한 총선거','제헌 헌법 · 간선제 · 이승만 대통령'],reset:1},
+ {say:'이때 친일파를 처벌하려고 반민족 행위 특별 조사 위원회, 줄여서 반민특위를 만들었어요.',items:['반민특위 = 친일파 처벌 기구'],wait:2},
+ {say:'그리고 1950년 6월 25일, 6·25 전쟁이 일어났어요. 인천 상륙 작전으로 전세를 바꿨고, 1953년에 정전이 됐어요.',items:['1950 · 6·25 전쟁','인천 상륙 작전 → 1953 정전'],reset:1},
+]},
+{tag:'① 이승만 정부',h:'개헌과 4·19',sub:'1952 ~ 1960',steps:[
+ {say:'이승만 대통령은 계속 대통령을 하고 싶어서 헌법을 두 번 고쳤어요.'},
+ {say:'첫 번째는 1952년 발췌 개헌이에요. 국회에서 뽑던 방식을 국민이 직접 뽑는 대통령 직선제로 바꿨어요. 야당과 여당이 크게 싸웠어요.',items:['1952 · 발췌 개헌','대통령 직선제 (야당 vs 여당)'],reset:1},
+ {say:'두 번째는 1954년 사사오입 개헌이에요. 대통령을 계속 할 수 있도록 중임 제한을 없앴어요.',items:['1954 · 사사오입 개헌','중임 제한 철폐']},
+ {say:'1960년 3월 15일, 선거에서 부정을 저질렀어요. 이기붕을 밀어주려고 한 거예요. 마산에서 시민들이 크게 항의했어요.',items:['1960 · 3·15 부정 선거','이기붕 · 마산'],reset:1},
+ {say:'결국 4·19 혁명이 일어나고, 이승만 대통령은 물러났어요.',items:['4·19 혁명 → 이승만 하야']},
+]},
+{tag:'② 박정희 정부',h:'5·16부터 10·26까지',sub:'1961 ~ 1979',steps:[
+ {say:'1961년 5월 16일, 박정희가 군대를 이끌고 군사 쿠데타를 일으켰어요.',items:['1961 · 5·16 군사 쿠데타']},
+ {say:'권력을 잡고 국가 재건 최고 회의를 만들었고, 경제 개발 5개년 계획을 시작했어요.',items:['국가 재건 최고 회의','경제 개발 5개년 계획']},
+ {say:'1965년에는 일본과 한일 협정을 맺었어요. 그리고 베트남 전쟁에 군대를 보냈는데, 이때 고엽제 피해가 생겼어요.',items:['1965 · 한·일 협정','베트남 전쟁 파병 → 고엽제 피해'],reset:1},
+ {say:'1969년에는 3선 개헌으로 대통령을 세 번 할 수 있게 했어요. 필기에도 적혀 있는 중요한 개헌이에요.',items:['1969 · 3선 개헌']},
+ {say:'1972년 유신 헌법이 만들어졌어요. 중임 제한을 아예 없애서 계속 대통령을 할 수 있게 했고, 통일 주체 국민 회의에서 대통령을 뽑았어요. 비상 계엄령도 선포했어요.',items:['1972 · 유신 헌법','중임 제한 철폐','통일 주체 국민 회의가 대통령 선출','비상 계엄령'],reset:1,wait:2},
+ {say:'1979년 10월 26일, 10·26 사태가 일어났어요. 김재규가 박정희 대통령을 쏘았고, 박정희 정권이 끝났어요.',items:['1979 · 10·26 사태','김재규 → 박정희 정권의 끝'],reset:1},
+]},
+{tag:'③ 전두환과 민주화',h:'5·18과 6월 민주 항쟁',sub:'1980 ~ 1987',steps:[
+ {say:'1980년, 전두환이 군대의 힘으로 권력을 잡으려 했어요.',items:['전두환 · 신군부']},
+ {say:'이에 맞서 광주 시민들이 일어난 것이 5·18 민주화 운동이에요. 이때 비상 계엄령이 내려졌어요.',items:['1980 · 5·18 민주화 운동','광주 시민 · 비상 계엄령'],reset:1},
+ {say:'전두환 정부는 하나회라는 군인 모임을 중심으로 정치를 했어요. 언론을 합치는 언론 통폐합을 하고, 삼청 교육대를 만들었어요.',items:['하나회','언론 통폐합','삼청 교육대'],reset:1},
+ {say:'또 3S 정책으로 스포츠와 영화 같은 것으로 국민의 관심을 돌리려 했어요.',items:['3S 정책 = 스포츠 · 영화 등']},
+ {say:'1987년에는 전두환 정부가 헌법을 고치지 않겠다는 호헌 조치를 발표했어요. 국민들이 크게 화가 났어요.',items:['1987 · 호헌 조치'],reset:1},
+ {say:'그래서 6월 민주 항쟁이 일어났어요. 호헌 철폐, 독재 타도를 외쳤고, 이한열 학생이 희생되었어요.',items:['1987 · 6월 민주 항쟁','호헌 철폐 · 독재 타도','이한열']},
+ {say:'그 결과 국민이 대통령을 직접 뽑는 대통령 직선제로 헌법이 바뀌었고, 노태우가 대통령이 됐어요.',items:['대통령 직선제 개헌','노태우 당선']},
+ {say:'그 뒤 대통령은 김영삼, 김대중, 노무현, 이명박, 박근혜, 문재인, 윤석열, 이재명 순서예요.',items:['노태우 → 김영삼 → 김대중 → 노무현','→ 이명박 → 박근혜 → 문재인','→ 윤석열 → 이재명'],reset:1,wait:3},
+]},
+{tag:'한 번에 정리',h:'열두 사건 빠르게 복습',sub:'1945 ~ 1987',steps:[
+ {say:'열두 사건을 연도 순서대로 한 번에 읊어 볼게요.'},
+ {say:'1945 해방, 1948 남한 총선거, 1950 6·25 전쟁, 1952 발췌 개헌, 1954 사사오입 개헌, 1960 3·15 부정 선거.',items:['1945 해방 · 1948 총선거 · 1950 6·25','1952 발췌 · 1954 사사오입 · 1960 3·15']},
+ {say:'1961 5·16, 1965 한일 협정, 1972 유신 헌법, 1979 10·26, 1980 5·18, 1987 6월 민주 항쟁.',items:['1961 5·16 · 1965 한·일 협정 · 1972 유신','1979 10·26 · 1980 5·18 · 1987 6월 항쟁']},
+ {say:'헷갈리기 쉬운 것! 발췌 개헌은 직선제, 사사오입 개헌은 중임 제한 철폐예요.',items:['발췌 = 직선제','사사오입 = 중임 제한 철폐'],reset:1},
+ {say:'또 5·16은 군인이 권력을 잡은 일이고, 5·18은 광주 시민이 맞선 일이에요.',items:['5·16 = 박정희 쿠데타','5·18 = 광주 민주화 운동']},
+]},
+{tag:'퀴즈',h:'소리 내어 대답해요',sub:'12문제',steps:[
+ {say:'퀴즈예요. 문제를 듣고 먼저 대답한 다음 정답을 들어 보세요.'},
+ {say:'1번. 38선을 경계로 해방 후 한반도에 들어온 두 나라는?',items:['Q1. 38선에 주둔한 두 나라는?'],reset:1,wait:4},
+ {say:'정답은 소련과 미국!',items:['A. 소련 · 미국']},
+ {say:'2번. 친일파를 처벌하려고 만든 기구는?',items:['Q2. 친일파 처벌 기구는?'],reset:1,wait:4},
+ {say:'정답은 반민특위!',items:['A. 반민특위']},
+ {say:'3번. 발췌 개헌으로 바뀐 것은?',items:['Q3. 발췌 개헌으로 바뀐 것은?'],reset:1,wait:4},
+ {say:'정답은 대통령 직선제!',items:['A. 대통령 직선제']},
+ {say:'4번. 사사오입 개헌의 핵심 내용은?',items:['Q4. 사사오입 개헌의 핵심은?'],reset:1,wait:4},
+ {say:'정답은 중임 제한 철폐!',items:['A. 중임 제한 철폐']},
+ {say:'5번. 이승만이 물러나게 된 계기가 된 1960년의 사건은?',items:['Q5. 1960년 이승만이 물러난 계기는?'],reset:1,wait:4},
+ {say:'정답은 3·15 부정 선거, 그리고 4·19 혁명!',items:['A. 3·15 부정 선거 → 4·19']},
+ {say:'6번. 5·16 군사 쿠데타 뒤 박정희가 만든 기구는?',items:['Q6. 5·16 뒤 만든 기구는?'],reset:1,wait:4},
+ {say:'정답은 국가 재건 최고 회의!',items:['A. 국가 재건 최고 회의']},
+ {say:'7번. 1965년 일본과 맺은 협정은?',items:['Q7. 1965년 일본과 맺은 협정은?'],reset:1,wait:4},
+ {say:'정답은 한일 협정!',items:['A. 한·일 협정']},
+ {say:'8번. 베트남 전쟁 파병 때 생긴 피해로 필기에 적은 것은?',items:['Q8. 베트남 전쟁 파병의 피해는?'],reset:1,wait:4},
+ {say:'정답은 고엽제 피해!',items:['A. 고엽제']},
+ {say:'9번. 유신 헌법에서 대통령을 뽑은 기구는?',items:['Q9. 유신 헌법에서 대통령을 뽑은 기구는?'],reset:1,wait:4},
+ {say:'정답은 통일 주체 국민 회의!',items:['A. 통일 주체 국민 회의']},
+ {say:'10번. 1979년 10·26 사태의 인물은?',items:['Q10. 10·26 사태의 인물은?'],reset:1,wait:4},
+ {say:'정답은 김재규!',items:['A. 김재규']},
+ {say:'11번. 전두환 정부가 스포츠와 영화로 관심을 돌린 정책은?',items:['Q11. 스포츠 · 영화로 관심 돌린 정책은?'],reset:1,wait:4},
+ {say:'정답은 3S 정책!',items:['A. 3S 정책']},
+ {say:'마지막 12번. 6월 민주 항쟁의 결과로 바뀐 것은?',items:['Q12. 6월 민주 항쟁의 결과는?'],reset:1,wait:5},
+ {say:'정답은 대통령 직선제! 그리고 노태우가 대통령이 되었어요.',items:['A. 대통령 직선제 (노태우 당선)']},
+ {say:'모두 맞혔나요? 정말 수고했어요. 오늘 복습 끝!',items:['오늘 복습 끝! 👏']},
+]},
+];
+
+const Q=new URLSearchParams(location.search),STILL=Q.has('s');
+if(STILL)document.body.classList.add('still');
+const $=i=>document.getElementById(i);
+let pitch=1.08,zi=0,si=0,ki=0,playing=false,tok=0,timer=null,rate=.95,sound=true,voice=null,hasKo=false;
+const total=SCENES.reduce((a,s)=>a+s.steps.length,0);
+function items(s,k){let L=[];for(let i=0;i<=k;i++){const st=s.steps[i];if(st.reset)L=[];(st.items||[]).forEach(t=>L.push({t,n:i===k}))}return L}
+function cls(t,s,st){let c='it';if(t.startsWith('※'))c+=' mn';if(/^Q\d/.test(t))c+=' q';if(/^A\./.test(t))c+=' a';if(t.length>34)c+=' long';return c}
+function render(a,b){si=a;ki=b;const s=SCENES[a],st=s.steps[b];
+ $('tag').textContent=s.tag;$('h').textContent=s.h;$('s').textContent=s.sub||'';
+ $('dots').innerHTML=SCENES.map((_,i)=>`<i class="${i<a?'done':i==a?'on':''}"></i>`).join('');
+ const L=items(s,b);
+ $('items').className=L.length>8?'dn2':L.length>6?'dn':'';
+ $('items').innerHTML=L.map(o=>`<div class="${cls(o.t)}${o.n?' cur':''}">${o.t.replace(/^※\s*/,'')}</div>`).join('');
+ $('items').scrollTop=1e5;$('sub').textContent=st.say;
+ let done=0;for(let i=0;i<a;i++)done+=SCENES[i].steps.length;
+ $('prog').firstChild.style.width=((done+b+1)/total*100)+'%';
+ $('sc').value=a}
+function dur(st){return Math.max(2,st.say.length*.19/rate+1)+(st.wait||0)}
+function say(st,cb){const my=++tok;clearTimeout(timer);speechSynthesis&&speechSynthesis.cancel();
+ const fin=()=>{if(my!==tok)return;clearTimeout(timer);timer=setTimeout(()=>{if(my===tok)cb()},(st.wait||0)*1000+450)};
+ if(sound&&hasKo&&window.speechSynthesis){
+  const u=new SpeechSynthesisUtterance(st.say);u.lang='ko-KR';if(voice)u.voice=voice;u.rate=rate;u.pitch=pitch;
+  u.onend=fin;u.onerror=()=>{if(my===tok){timer=setTimeout(()=>{if(my===tok)cb()},dur(st)*1000)}};
+  setTimeout(()=>{if(my===tok)speechSynthesis.speak(u)},60);
+  timer=setTimeout(()=>{if(my===tok){speechSynthesis.cancel();cb()}},(st.say.length*.45/rate+8+(st.wait||0))*1000);
+ }else timer=setTimeout(()=>{if(my===tok)cb()},dur(st)*1000)}
+function step(){render(si,ki);if(!playing)return;say(SCENES[si].steps[ki],()=>{if(ki+1<SCENES[si].steps.length)ki++;else if(si+1<SCENES.length){si++;ki=0}else{playing=false;$('pp').textContent='↺';tok++;return}step()})}
+let wl=null;async function keep(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(playing&&document.visibilityState==='visible')keep()});
+function play(){keep();playing=true;$('pp').textContent='⏸';step()}
+function pause(){playing=false;tok++;clearTimeout(timer);window.speechSynthesis&&speechSynthesis.cancel();$('pp').textContent='▶'}
+function jump(a,b){const was=playing;tok++;clearTimeout(timer);window.speechSynthesis&&speechSynthesis.cancel();si=a;ki=b;if(was)step();else render(a,b)}
+$('pp').onclick=()=>{if($('pp').textContent==='↺'){si=0;ki=0}playing?pause():play()};
+$('go').onclick=()=>{$('start').style.display='none';play()};
+$('rp').onclick=()=>jump(si,0);
+$('nx').onclick=()=>{if(si+1<SCENES.length)jump(si+1,0)};
+$('pv').onclick=()=>{ki>0?jump(si,0):si>0&&jump(si-1,0)};
+$('sp').onchange=e=>{rate=+e.target.value;if(playing)jump(si,ki)};
+$('snd').onclick=e=>{sound=!sound;e.target.classList.toggle('on',sound);e.target.textContent=sound?'🔊 소리':'🔇 소리 끔';if(playing)jump(si,ki)};
+$('cc').onclick=e=>{const on=$('sub').classList.toggle('off');e.target.classList.toggle('on',!on)};
+$('sc').innerHTML=SCENES.map((s,i)=>`<option value="${i}">${i}. ${s.h}</option>`).join('');
+$('sc').onchange=e=>jump(+e.target.value,0);
+document.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();$('pp').click()}if(e.key==='ArrowRight')$('nx').click();if(e.key==='ArrowLeft')$('pv').click()});
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let KO=[];
+function loadVoices(){const all=window.speechSynthesis?speechSynthesis.getVoices():[];KO=all.filter(v=>/^ko/i.test(v.lang)||/korea|한국/i.test(v.name));
+ hasKo=KO.length>0;
+ KO.sort((a,b)=>(/yuna|유나|female|여/i.test(b.name)?1:0)-(/yuna|유나|female|여/i.test(a.name)?1:0));
+ const sv=lsGet('vname');
+ $('vo').innerHTML=hasKo?KO.map((v,i)=>`<option value="${i}">목소리 ${i+1} · ${v.name.replace(/Google /,'').replace(/[\s-]*(ko|KR).*/i,'').slice(0,14)||'한국어'}${v.localService?'':' (온라인)'}</option>`).join(''):'<option>한국어 목소리 없음</option>';
+ let k=KO.findIndex(v=>v.name===sv);if(k<0)k=0;$('vo').value=k;voice=KO[k]||null;
+ $('vm').textContent=hasKo?'🔊 기기의 한국어 목소리로 읽어 줘요 · 목소리는 아래 메뉴에서 바꿀 수 있어요':'이 기기에서는 한국어 목소리를 못 찾아서 자막으로 진행돼요'}
+$('vo').onchange=e=>{voice=KO[+e.target.value]||null;if(voice)lsSet('vname',voice.name);if(playing)jump(si,ki);else preview()};
+$('pt').onchange=e=>{pitch=+e.target.value;lsSet('pitch',e.target.value);if(playing)jump(si,ki);else preview()};
+function preview(){if(!window.speechSynthesis||!hasKo)return;tok++;clearTimeout(timer);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('안녕하세요! 이 목소리로 강의를 읽어 드릴게요.');u.lang='ko-KR';if(voice)u.voice=voice;u.rate=rate;u.pitch=pitch;speechSynthesis.speak(u)}
+$('pvw').onclick=preview;
+{const p=lsGet('pitch');if(p){pitch=+p;$('pt').value=p}}
+if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else loadVoices();
+const ZS=[1,1.25,1.5];$('zm').onclick=()=>{zi=(zi+1)%3;document.documentElement.style.setProperty('--z',ZS[zi]);document.body.classList.toggle('zz',zi>0);$('zm').textContent='글씨 '+Math.round(ZS[zi]*100)+'%';lsSet('zi',zi)};
+{const z=+lsGet('zi');if(z>0&&z<3){zi=z-1;$('zm').click()}}
+let barT=null;function showBar(){document.body.classList.add('showbar');clearTimeout(barT);barT=setTimeout(()=>document.body.classList.remove('showbar'),4000)}
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains('fs')}
+function setFs(on){document.body.classList.toggle('fs',on);$('fsb').textContent=on?'⤢ 전체화면 끝':'⛶ 전체화면';if(on)showBar();else document.body.classList.remove('showbar');setTimeout(fit,100)}
+$('fsb').onclick=async()=>{const el=document.documentElement;
+ if(isFs()){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}setFs(false);return}
+ try{if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}
+ try{await screen.orientation.lock('landscape')}catch(e){}
+ setFs(true)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false);setTimeout(fit,150)});
+function fit(){const fs=document.body.classList.contains('fs'),bar=(fs?0:$('bar').offsetHeight)||0,W=innerWidth,H=innerHeight-(STILL?0:bar);const k=Math.min(W/1280,H/720);$('stage').style.transform=`scale(${k})`;$('box').style.width=1280*k+'px';$('box').style.height=720*k+'px'}
+addEventListener('resize',()=>{fit()});fit();setTimeout(fit,200);
+$('stage').addEventListener('click',e=>{if(e.target.closest('#start'))return;if(STILL)return;if(document.body.classList.contains('fs')){document.body.classList.contains('showbar')?($('pp').click(),showBar()):showBar()}else $('pp').click()});
+['pp','pv','nx','sp','vo','pt','snd','cc','zm','sc'].forEach(i=>$(i).addEventListener('click',()=>{if(document.body.classList.contains('fs'))showBar()}));
+if(STILL)render(+Q.get('s'),+Q.get('k'));else render(0,0);
+window.__SC=SCENES;
+</script></body></html>
